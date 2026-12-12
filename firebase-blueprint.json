@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Creator profile, plan tier, and security center preferences for an RS Editor user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the creator."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Creator display name."
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique creator handle without @ prefix."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional short creator bio."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL or local photo URI."
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["FREE", "PRO", "PREMIUM", "CREATOR"],
+          "description": "Proposed subscription tier."
+        },
+        "profileComplete": {
+          "type": "boolean",
+          "description": "Whether initial profile setup has been completed."
+        },
+        "loginAlertsEnabled": {
+          "type": "boolean",
+          "description": "Security center preference for login alerts."
+        },
+        "publicCreatorProfile": {
+          "type": "boolean",
+          "description": "Privacy toggle for public creator discovery."
+        },
+        "aiHistoryEnabled": {
+          "type": "boolean",
+          "description": "Privacy toggle for saving AI prompt history."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "username",
+        "planTier",
+        "profileComplete",
+        "loginAlertsEnabled",
+        "publicCreatorProfile",
+        "aiHistoryEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreativeProject": {
+      "title": "CreativeProject",
+      "description": "Saved AI generation project across any of the 23 RS Editor studios.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title."
+        },
+        "studioId": {
+          "type": "string",
+          "description": "Identifier of the AI studio that generated this project."
+        },
+        "studioName": {
+          "type": "string",
+          "description": "Human-readable studio name."
+        },
+        "category": {
+          "type": "string",
+          "description": "Studio category such as Visual, Video, Audio, Design, 3D, or Code."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User prompt or creative brief."
+        },
+        "enhancedPrompt": {
+          "type": "string",
+          "description": "Optional AI-enhanced prompt."
+        },
+        "styleTag": {
+          "type": "string",
+          "description": "Optional visual or creative style tag."
+        },
+        "outputText": {
+          "type": "string",
+          "description": "Generated text, storyboard, script, or code output."
+        },
+        "previewBase64": {
+          "type": "string",
+          "description": "Optional compressed JPEG preview thumbnail in base64 (bounded under 180KB)."
+        },
+        "localImagePath": {
+          "type": "string",
+          "description": "Optional local file path for full-resolution generated artwork."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the project is starred in Favorites."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "studioId",
+        "studioName",
+        "category",
+        "prompt",
+        "outputText",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedCharacter": {
+      "title": "SavedCharacter",
+      "description": "Reusable character profile in the RS Editor Character Library.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Character name."
+        },
+        "archetype": {
+          "type": "string",
+          "description": "Character role or archetype."
+        },
+        "appearance": {
+          "type": "string",
+          "description": "Consistent visual appearance prompt details."
+        },
+        "personality": {
+          "type": "string",
+          "description": "Character voice and personality traits."
+        },
+        "stylePreset": {
+          "type": "string",
+          "description": "Visual style preset such as Anime, 3D, Cartoon, or Cinematic."
+        },
+        "backstory": {
+          "type": "string",
+          "description": "Optional character backstory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "archetype",
+        "appearance",
+        "personality",
+        "stylePreset",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Activity and security notification item for the creator.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Notification headline."
+        },
+        "message": {
+          "type": "string",
+          "description": "Notification body text."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["CREATION", "SECURITY", "SYSTEM", "ACCOUNT"],
+          "description": "Notification classification."
+        },
+        "unread": {
+          "type": "boolean",
+          "description": "Whether the notification has not been read."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "message",
+        "category",
+        "unread",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Authenticated user profile and Security Center settings."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/CreativeProject"
+      },
+      "description": "User-scoped creative studio projects saved to Cloud Gallery."
+    },
+    "/users/{userId}/characters/{characterId}": {
+      "schema": {
+        "$ref": "#/entities/SavedCharacter"
+      },
+      "description": "User-scoped reusable AI Character Library entries."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": {
+        "$ref": "#/entities/AppNotification"
+      },
+      "description": "User-scoped activity and security alerts."
+    }
+  }
+}

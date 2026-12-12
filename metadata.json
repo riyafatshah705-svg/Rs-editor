@@ -1,0 +1,6 @@
+{
+  "name": "RS Editor",
+  "description": "All-in-One AI Creative Platform for generating images, editing photos, crafting videos, designing brands, and building digital projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
